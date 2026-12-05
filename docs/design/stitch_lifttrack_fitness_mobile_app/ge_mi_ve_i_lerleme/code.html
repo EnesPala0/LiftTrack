@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiftTrack — Antrenman Geçmişi ve İlerleme</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C8F135',
+        'on-primary': '#111214',
+        'primary-container': '#262E0B',
+        'on-primary-container': '#D8F768',
+        'secondary': '#9CA3AF',
+        'on-secondary': '#111214',
+        'secondary-container': '#22252A',
+        'on-secondary-container': '#E5E7EB',
+        'surface': '#111214',
+        'surface-container-lowest': '#0C0D0F',
+        'surface-container-low': '#16181C',
+        'surface-container': '#1A1C20',
+        'surface-container-high': '#22252A',
+        'surface-container-highest': '#2B2F36',
+        'on-surface': '#F4F5F7',
+        'on-surface-variant': '#9CA3AF',
+        'outline': '#5B616E',
+        'outline-variant': '#272A30',
+        'success': '#22C55E',
+        'on-success': '#0B1F12',
+        'success-container': '#122B1B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#111214',
+        'warning-container': '#2D210B',
+        'on-warning-container': '#FCD34D',
+        'error': '#F87171',
+        'on-error': '#111214',
+        'error-container': '#3B1518',
+        'on-error-container': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-4 pt-11 pb-4 flex items-center justify-between border-b border-outline-variant">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Geçmiş ve İlerleme</h1>
+      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">48 antrenman</span>
+    </header>
+
+    <main class="px-4 pt-5 flex flex-col gap-6">
+
+      <!-- Exercise Progress Chart Card -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">EGZERSİZ İLERLEMESİ (1RM TAHMİNİ)</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Barbell Bench Press</h2>
+          </div>
+          <div class="flex flex-col items-end">
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">112.5 kg</span>
+            <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+12.5 kg (8 hafta)</span>
+          </div>
+        </div>
+
+        <!-- Crisp SVG Line Chart -->
+        <div class="w-full pt-2">
+          <svg viewBox="0 0 320 120" class="w-full h-32 overflow-visible" role="img" aria-label="Bench Press 8 haftalık 1RM ilerleme grafiği">
+            <!-- Horizontal Gridlines -->
+            <line x1="0" y1="20" x2="320" y2="20" stroke="#272A30" stroke-width="1"></line>
+            <line x1="0" y1="60" x2="320" y2="60" stroke="#272A30" stroke-width="1"></line>
+            <line x1="0" y1="100" x2="320" y2="100" stroke="#272A30" stroke-width="1"></line>
+            <!-- Trend Line -->
+            <polyline fill="none" stroke="#C8F135" stroke-width="2.5" points="10,92 62,84 114,76 166,68 218,52 270,40 310,24"></polyline>
+            <!-- Data Points -->
+            <circle cx="10" cy="92" r="3.5" fill="#1A1C20" stroke="#C8F135" stroke-width="2"></circle>
+            <circle cx="62" cy="84" r="3.5" fill="#1A1C20" stroke="#C8F135" stroke-width="2"></circle>
+            <circle cx="114" cy="76" r="3.5" fill="#1A1C20" stroke="#C8F135" stroke-width="2"></circle>
+            <circle cx="166" cy="68" r="3.5" fill="#1A1C20" stroke="#C8F135" stroke-width="2"></circle>
+            <circle cx="218" cy="52" r="3.5" fill="#1A1C20" stroke="#C8F135" stroke-width="2"></circle>
+            <circle cx="270" cy="40" r="3.5" fill="#1A1C20" stroke="#C8F135" stroke-width="2"></circle>
+            <circle cx="310" cy="24" r="4.5" fill="#C8F135"></circle>
+          </svg>
+          <div class="flex items-center justify-between pt-2 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+            <span data-design-text-token="mono-sm">Eki</span>
+            <span data-design-text-token="mono-sm">Kas</span>
+            <span data-design-text-token="mono-sm">Ara</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workout History List -->
+      <section class="flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Son Antrenmanlar</h2>
+
+        <div class="flex flex-col gap-2.5">
+          <!-- History 1 -->
+          <a data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="#detay-1" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-2 hover:bg-surface-container-high transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">İtiş Günü A (Push)</h3>
+              <span class="font-mono text-mono-sm text-primary bg-primary-container px-2 py-0.5 rounded-sm tabular-nums" data-design-text-token="mono-sm">2 PR</span>
+            </div>
+            <div class="flex items-center gap-4 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-sm">5 Ara 2026</span>
+              <span data-design-text-token="mono-sm">54 dk</span>
+              <span data-design-text-token="mono-sm">9.840 kg</span>
+            </div>
+          </a>
+
+          <!-- History 2 -->
+          <a data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="#detay-2" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-2 hover:bg-surface-container-high transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bacak &amp; Core</h3>
+              <span class="material-symbols-outlined text-on-surface-variant text-[18px]" aria-hidden="true">chevron_right</span>
+            </div>
+            <div class="flex items-center gap-4 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-sm">3 Ara 2026</span>
+              <span data-design-text-token="mono-sm">61 dk</span>
+              <span data-design-text-token="mono-sm">11.420 kg</span>
+            </div>
+          </a>
+
+          <!-- History 3 -->
+          <a data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="#detay-3" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-2 hover:bg-surface-container-high transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Çekiş Günü B (Pull)</h3>
+              <span class="font-mono text-mono-sm text-primary bg-primary-container px-2 py-0.5 rounded-sm tabular-nums" data-design-text-token="mono-sm">1 PR</span>
+            </div>
+            <div class="flex items-center gap-4 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-sm">30 Kas 2026</span>
+              <span data-design-text-token="mono-sm">58 dk</span>
+              <span data-design-text-token="mono-sm">10.150 kg</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Ana Navigasyon" class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto bg-surface-container-low border-t border-outline-variant px-2 pt-2 pb-6 z-30">
+      <div class="grid grid-cols-5 gap-1">
+        <a href="#ana-sayfa" class="flex flex-col items-center justify-center min-h-[44px] gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Ana Sayfa</span>
+        </a>
+        <a href="#rutinler" class="flex flex-col items-center justify-center min-h-[44px] gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">view_list</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Rutinler</span>
+        </a>
+        <a href="#egzersizler" class="flex flex-col items-center justify-center min-h-[44px] gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fitness_center</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Egzersizler</span>
+        </a>
+        <a href="#gecmis" aria-current="page" class="flex flex-col items-center justify-center min-h-[44px] gap-1 text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Geçmiş</span>
+        </a>
+        <a href="#profil" class="flex flex-col items-center justify-center min-h-[44px] gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profil</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>

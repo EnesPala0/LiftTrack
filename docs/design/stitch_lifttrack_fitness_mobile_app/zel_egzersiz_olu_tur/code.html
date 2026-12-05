@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiftTrack — Özel Egzersiz Oluştur</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C8F135',
+        'on-primary': '#111214',
+        'primary-container': '#262E0B',
+        'on-primary-container': '#D8F768',
+        'secondary': '#9CA3AF',
+        'on-secondary': '#111214',
+        'secondary-container': '#22252A',
+        'on-secondary-container': '#E5E7EB',
+        'surface': '#111214',
+        'surface-container-lowest': '#0C0D0F',
+        'surface-container-low': '#16181C',
+        'surface-container': '#1A1C20',
+        'surface-container-high': '#22252A',
+        'surface-container-highest': '#2B2F36',
+        'on-surface': '#F4F5F7',
+        'on-surface-variant': '#9CA3AF',
+        'outline': '#5B616E',
+        'outline-variant': '#272A30',
+        'success': '#22C55E',
+        'on-success': '#0B1F12',
+        'success-container': '#122B1B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#111214',
+        'warning-container': '#2D210B',
+        'on-warning-container': '#FCD34D',
+        'error': '#F87171',
+        'on-error': '#111214',
+        'error-container': '#3B1518',
+        'on-error-container': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col justify-between pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div>
+      <!-- Contextual Header -->
+      <header class="px-4 pt-11 pb-4 flex items-center justify-between border-b border-outline-variant">
+        <div class="flex items-center gap-3">
+          <a href="#egzersizler" aria-label="Kapat" class="w-10 h-10 flex items-center justify-center rounded-md bg-surface-container border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </a>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Özel Egzersiz Oluştur</h1>
+        </div>
+      </header>
+
+      <main class="px-4 pt-5 flex flex-col gap-5">
+        <label class="flex flex-col gap-1.5 w-full">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Egzersiz Adı</span>
+          <input type="text" value="Tempo Bulgarian Split Squat" placeholder="ör. Landmine Press" class="min-h-12 px-3 py-2.5 rounded-md bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+
+        <!-- Primary Muscle Group -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Birincil Kas Grubu</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" aria-pressed="false" class="min-h-9 px-3 py-1.5 rounded bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Göğüs</button>
+            <button type="button" aria-pressed="false" class="min-h-9 px-3 py-1.5 rounded bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Sırt</button>
+            <button type="button" aria-pressed="true" class="min-h-9 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm">Bacak</button>
+            <button type="button" aria-pressed="false" class="min-h-9 px-3 py-1.5 rounded bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Omuz</button>
+            <button type="button" aria-pressed="false" class="min-h-9 px-3 py-1.5 rounded bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Kol</button>
+            <button type="button" aria-pressed="false" class="min-h-9 px-3 py-1.5 rounded bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Core</button>
+          </div>
+        </div>
+
+        <!-- Equipment -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ekipman</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" aria-pressed="false" class="min-h-9 px-3 py-1.5 rounded bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Halter</button>
+            <button type="button" aria-pressed="true" class="min-h-9 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm">Dambıl</button>
+            <button type="button" aria-pressed="false" class="min-h-9 px-3 py-1.5 rounded bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Makine</button>
+            <button type="button" aria-pressed="false" class="min-h-9 px-3 py-1.5 rounded bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Kablo</button>
+            <button type="button" aria-pressed="false" class="min-h-9 px-3 py-1.5 rounded bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Vücut Ağırlığı</button>
+          </div>
+        </div>
+
+        <!-- Optional Notes -->
+        <label class="flex flex-col gap-1.5 w-full">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Teknik Notlar (İsteğe Bağlı)</span>
+          <textarea rows="3" placeholder="ör. 3 saniye iniş, alt noktada 1 saniye bekleme." class="px-3 py-2.5 rounded-md bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </label>
+      </main>
+    </div>
+
+    <footer class="px-4 pt-6">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-12 px-5 py-3 rounded-md bg-primary text-on-primary font-label hover:opacity-90">
+        <span data-design-text-token="label-lg">Özel Egzersizi Kaydet</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

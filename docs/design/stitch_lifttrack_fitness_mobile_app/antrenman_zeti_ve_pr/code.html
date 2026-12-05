@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiftTrack — Antrenman Özeti ve PR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C8F135',
+        'on-primary': '#111214',
+        'primary-container': '#262E0B',
+        'on-primary-container': '#D8F768',
+        'secondary': '#9CA3AF',
+        'on-secondary': '#111214',
+        'secondary-container': '#22252A',
+        'on-secondary-container': '#E5E7EB',
+        'surface': '#111214',
+        'surface-container-lowest': '#0C0D0F',
+        'surface-container-low': '#16181C',
+        'surface-container': '#1A1C20',
+        'surface-container-high': '#22252A',
+        'surface-container-highest': '#2B2F36',
+        'on-surface': '#F4F5F7',
+        'on-surface-variant': '#9CA3AF',
+        'outline': '#5B616E',
+        'outline-variant': '#272A30',
+        'success': '#22C55E',
+        'on-success': '#0B1F12',
+        'success-container': '#122B1B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#111214',
+        'warning-container': '#2D210B',
+        'on-warning-container': '#FCD34D',
+        'error': '#F87171',
+        'on-error': '#111214',
+        'error-container': '#3B1518',
+        'on-error-container': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-4 pt-12 pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-6">
+      <!-- Completion Header -->
+      <header class="flex flex-col gap-2">
+        <div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded bg-success-container text-on-success-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">ANTRENMAN TAMAMLANDI</span>
+        </div>
+        <h1 class="font-headline text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">İtiş Günü A (Push)</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">5 Aralık 2026 • 18:15 – 19:09</p>
+      </header>
+
+      <!-- Summary Metrics Grid -->
+      <section class="grid grid-cols-3 gap-2.5">
+        <div class="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Süre</span>
+          <span class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">54 dk</span>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Toplam Hacim</span>
+          <span class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">9.840 kg</span>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Rekor (PR)</span>
+          <span class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">2</span>
+        </div>
+      </section>
+
+      <!-- Personal Records Highlight -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">trophy</span>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Yeni Kişisel Rekorlar</h2>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-variant border border-outline-variant rounded-md bg-surface-container">
+          <div class="p-3.5 flex items-center justify-between gap-3">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Barbell Bench Press</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tahmini 1RM Rekoru</span>
+            </div>
+            <div class="flex flex-col items-end gap-0.5">
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">100 kg × 5</span>
+              <span class="font-mono text-mono-sm text-on-primary-container bg-primary-container px-1.5 py-0.5 rounded-sm tabular-nums" data-design-text-token="mono-sm">+2.5 kg</span>
+            </div>
+          </div>
+
+          <div class="p-3.5 flex items-center justify-between gap-3">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Incline Dumbbell Press</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">En Yüksek Set Hacmi</span>
+            </div>
+            <div class="flex flex-col items-end gap-0.5">
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">32.5 kg × 10</span>
+              <span class="font-mono text-mono-sm text-on-primary-container bg-primary-container px-1.5 py-0.5 rounded-sm tabular-nums" data-design-text-token="mono-sm">+1 tekrar</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exercise Breakdown -->
+      <section class="flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tamamlanan Egzersizler (5)</h2>
+        <div class="bg-surface-container border border-outline-variant rounded-md divide-y divide-outline-variant">
+          <div class="px-3.5 py-2.5 flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Barbell Bench Press</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 set • 100 kg en iyi</span>
+          </div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Incline Dumbbell Press</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 set • 32.5 kg en iyi</span>
+          </div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Overhead Barbell Press</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 set • 55 kg en iyi</span>
+          </div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cable Lateral Raise</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 set • 12.5 kg en iyi</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Optional Workout Notes -->
+      <section class="flex flex-col gap-1.5">
+        <label class="flex flex-col gap-1.5 w-full">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Antrenman Notları (İsteğe Bağlı)</span>
+          <textarea rows="2" placeholder="ör. Sağ omuzda ısınma sonrası rahatlama, son set RPE 9." class="px-3 py-2 rounded-md bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </label>
+      </section>
+    </div>
+
+    <!-- Save & Routine Actions -->
+    <footer class="pt-6 flex flex-col gap-2.5">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-12 px-5 py-3 rounded-md bg-primary text-on-primary font-label hover:opacity-90">
+        <span data-design-text-token="label-lg">Antrenmanı Kaydet</span>
+      </button>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-11 px-3 py-2 rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label hover:bg-surface-container-highest">
+          <span data-design-text-token="label-lg">Rutini Güncelle</span>
+        </button>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-11 px-3 py-2 rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label hover:bg-surface-container-highest">
+          <span data-design-text-token="label-lg">Yeni Rutin Yap</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
