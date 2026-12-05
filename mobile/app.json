@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "LiftTrack",
+    "slug": "lifttrack",
+    "version": "0.1.0",
+    "scheme": "lifttrack",
+    "platforms": ["ios", "android"],
+    "userInterfaceStyle": "dark",
+    "plugins": ["expo-router"]
+  }
+}

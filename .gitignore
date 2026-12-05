@@ -1,0 +1,4 @@
+# Yerel ortam ayarları
+.env
+.env.*
+!.env.example
