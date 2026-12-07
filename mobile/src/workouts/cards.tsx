@@ -1,9 +1,11 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { usePlanning } from '../planning/PlanningProvider';
+import type { Routine } from '../planning/model';
 import { AppText, Button, Card, IconTile, Section } from '../ui/components';
 import { color, space } from '../ui/theme';
-import type { Routine, WorkoutRecord } from './mock';
+import type { WorkoutRecord } from './mock';
 
 const workoutDate = new Intl.DateTimeFormat('tr-TR', {
   day: 'numeric',
@@ -19,7 +21,9 @@ export function formatWorkoutDate(date: string) {
 
 export function RoutineCard({ routine, planned = false }: { routine: Routine; planned?: boolean }) {
   const router = useRouter();
+  const { exercises } = usePlanning();
   const totalSets = routine.exercises.reduce((sum, exercise) => sum + exercise.targets.length, 0);
+  const exerciseNames = routine.exercises.map(({ exerciseId }) => exercises.find(({ id }) => id === exerciseId)?.name ?? 'Egzersiz');
 
   return (
     <Card>
@@ -35,19 +39,30 @@ export function RoutineCard({ routine, planned = false }: { routine: Routine; pl
         </View>
         <View style={styles.routineDetails}>
           <AppText tint={color.muted}>
-            {routine.exercises.map(({ name }) => name).join(' · ')}
+            {exerciseNames.join(' · ')}
           </AppText>
           <AppText tint={color.muted} variant="mono">
             {routine.exercises.length} egzersiz · {totalSets} set
           </AppText>
         </View>
-        <Button
-          label={planned ? 'Rutini başlat' : 'Başlat'}
-          accessibilityLabel={`${routine.title} rutinini başlat`}
-          variant="secondary"
-          icon="play-arrow"
-          onPress={() => router.push({ pathname: '/antrenman', params: { rutin: routine.id } })}
-        />
+        <View style={styles.actions}>
+          {!planned && (
+            <Button
+              label="Düzenle"
+              accessibilityLabel={`${routine.title} rutinini düzenle`}
+              variant="secondary"
+              icon="edit"
+              onPress={() => router.push({ pathname: '/rutin', params: { id: routine.id } })}
+            />
+          )}
+          <Button
+            label={planned ? 'Rutini başlat' : 'Başlat'}
+            accessibilityLabel={`${routine.title} rutinini başlat`}
+            variant="primary"
+            icon="play-arrow"
+            onPress={() => router.push({ pathname: '/antrenman', params: { rutin: routine.id } })}
+          />
+        </View>
       </View>
     </Card>
   );
@@ -100,6 +115,7 @@ const styles = StyleSheet.create({
   routine: { padding: space.lg, gap: space.md },
   routineDetails: { gap: space.xs },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   copy: { flex: 1, gap: space.xs },
   historyRow: {
     flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, minHeight: 64,

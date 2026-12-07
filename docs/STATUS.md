@@ -1,5 +1,14 @@
 # Durum
 
+## 7 Aralık 2026
+
+- Rutin adı alanı kaydırılan bölümün üstünde sabitlendi. İlk setin geçerli hedefleri yeni sete otomatik geliyor. **İlk seti diğerlerine uygula** düğmesi aynı egzersizdeki mevcut setleri dolduruyor. Setler ayrı ayrı düzenlenebiliyor.
+- Yerleşik egzersizler yaygın İngilizce adlarla gösteriliyor. Egzersiz araması Türkçe adları da eşleştiriyor. Egzersiz kimlikleri korunduğu için kayıtlı rutinler yeni adları gösteriyor.
+- Egzersiz kütüphanesinde ad ve ekipman araması, kas grubu filtresi, özel egzersiz oluşturma ve egzersiz bilgilerini görüntüleme hazır.
+- Rutin oluşturma ve düzenleme hazır. Haftanın günü isteğe bağlı, kg ve tekrar hedefleri set bazında giriliyor. Rutinler ve özel egzersizler Expo Go ile uyumlu AsyncStorage üzerinden cihazda saklanıyor.
+- Ana Sayfa, telefonun yerel gününe denk gelen rutinleri gösteriyor. Rutinler sekmesinden gün atanmamış bir rutin de başlatılabiliyor. Antrenman önizlemesi kayıtlı hedefleri gösteriyor, geçmiş örnek kayıtlarla çalışıyor.
+- TypeScript ve Expo bağımlılık kontrolleri geçti. iOS ve Android Metro paketleri oluşturuldu. Bileşen kontrollerinde yükleme, boş liste, okuma ve yazma hatalarından sonra tekrar deneme, iki dilde egzersiz arama, hedefleri kopyalama ve ayrı düzenleme, kaydın yeniden yüklenmesi, rutin düzenleme ve Ana Sayfa’dan başlatma geçti. Klavye yerleşiminin fiziksel Expo Go testi bekliyor.
+
 ## 5 Aralık 2026
 
 - `mobile/` altında Expo SDK 58, React Native, TypeScript ve Expo Router kuruldu. Stitch’in renkleri, tipografisi ve boşlukları ortak yerel bileşenlere aktarıldı.

@@ -14,7 +14,14 @@ npm.cmd start
 
 Terminaldeki QR kodunu iPhone’da Kamera uygulamasıyla, Android’de Expo Go içinden tara. Fiziksel iPhone’da `npx.cmd expo login` ile giriş yap ve Expo Go’da aynı Expo hesabını kullan. Yerel ağdan bağlanamıyorsan Expo hesabına giriş yaptıktan sonra `npm.cmd start -- --tunnel` komutunu kullan. [Expo geliştirme kılavuzu](https://docs.expo.dev/get-started/start-developing/) · [Bağlantı sorunları](https://docs.expo.dev/troubleshooting/development-server-connection/)
 
-Ana sayfadan boş antrenmanı ve planlanan rutini aç. Geri dönüp bir geçmiş kaydını seç ve beş sekme arasında geçiş yap. Başlatma ve geçmiş detayı örnek veriyle çalışır. Set girişi ve kalıcı kayıt sonraki aşamadadır.
+### Rutin oluşturma akışını deneme
+
+1. **Egzersizler** sekmesinde bir egzersiz ara veya **Özel egzersiz oluştur** seçeneğiyle kendi egzersizini ekle.
+2. **Rutinler → Yeni rutin oluştur** yolunu izle. İki egzersiz ekle. Aynı egzersizde iki sete farklı kg ve tekrar hedefleri ver. Günü boş bırak ve kaydet.
+3. Uygulamayı kapatıp yeniden aç. **Rutinler** sekmesinde kaydı bul ve **Başlat** ile hedefleri kontrol et.
+4. Rutini düzenleyip telefonun bugünkü gününü ata. **Ana Sayfa → Bugünün planı** bölümünde rutini aç.
+
+Rutinler ve özel egzersizler cihazda saklanır. Antrenman ekranı kayıtlı hedefleri gösterir. Gerçekleşen set kaydı sonraki aşamadadır. Geçmiş ekranı örnek kayıtları gösterir.
 
 ### Ana ekran durumlarını deneme
 
@@ -24,7 +31,7 @@ Ana ekranı normal haliyle açmak için ortam dosyası gerekmez. Bir test durumu
 Copy-Item .env.example .env
 ```
 
-`.env` dosyasında `EXPO_PUBLIC_LIFTTRACK_HOME_SCENARIO` değerini değiştir ve sunucuyu `npm.cmd start` ile yeniden başlat. `hata` durumunda **Tekrar dene** örnek veriyi yükler. `bos` her iki bölümü boş açar. `yukleme` üç saniye boyunca yükleme durumunu gösterir. Normal görünüme dönmek için değeri boş bırak.
+`.env` dosyasında `EXPO_PUBLIC_LIFTTRACK_HOME_SCENARIO` değerini değiştir ve sunucuyu `npm.cmd start` ile yeniden başlat. `hata` durumunda **Tekrar dene** bugünkü planı geri getirir. `bos` Ana Sayfa’daki planı ve geçmişi boş gösterir. `yukleme` üç saniye boyunca rutin yükleme durumunu gösterir. Normal görünüme dönmek için değeri boş bırak.
 
 `.env.example` Git’e eklenebilir. Yerel `.env` dosyaları Git tarafından yok sayılır. Expo, `EXPO_PUBLIC_` değişkenlerini uygulamanın JavaScript paketine ekler. Bu değişkenlere yalnızca herkese açık ayarları yaz.
 
@@ -32,7 +39,8 @@ Copy-Item .env.example .env
 
 - `mobile/app/` Expo Router ekranları ve gezinme düzenleri
 - `mobile/src/ui/` ortak tema ve yerel bileşenler
-- `mobile/src/workouts/` örnek rutinler, antrenman kayıtları ve ilgili bileşenler
+- `mobile/src/planning/` egzersiz kütüphanesi, rutin modeli ve cihazdaki kayıtlar
+- `mobile/src/workouts/` örnek antrenman kayıtları ve ilgili bileşenler
 - `docs/design/` özgün Stitch referansları
 
 [Ürün kapsamı](docs/PRODUCT.md) · [Mimari](docs/ARCHITECTURE.md) · [Ekran dizini](docs/DESIGN.md) · [Yol haritası](docs/ROADMAP.md) · [Durum](docs/STATUS.md)

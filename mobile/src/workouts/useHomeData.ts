@@ -1,36 +1,51 @@
-import { useEffect, useState } from 'react';
-import { routines, workoutHistory, type Routine, type WorkoutRecord } from './mock';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
+import { AppState } from 'react-native';
+import { routinesForDay } from '../planning/model';
+import { usePlanning } from '../planning/PlanningProvider';
+import { workoutHistory } from './mock';
 
-type HomeData = { plannedRoutine?: Routine; recent: WorkoutRecord[] };
-type HomeState = { kind: 'loading' | 'error' } | { kind: 'ready'; data: HomeData };
-
-// This setting lets Expo Go open the same screen with different local fixtures.
 const scenario = __DEV__ ? process.env.EXPO_PUBLIC_LIFTTRACK_HOME_SCENARIO : undefined;
 
 export function useHomeData() {
-  const [state, setState] = useState<HomeState>({ kind: 'loading' });
-  const [attempt, setAttempt] = useState(0);
+  const { state: planning, retry: retryPlanning } = usePlanning();
+  const [date, setDate] = useState(() => new Date());
+  const [preview, setPreview] = useState(
+    scenario === 'yukleme' ? 'loading' : scenario === 'hata' ? 'error' : 'ready',
+  );
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (scenario === 'hata' && attempt === 0) {
-        setState({ kind: 'error' });
-        return;
-      }
-
-      const data = scenario === 'bos'
-        ? { recent: [] }
-        : { plannedRoutine: routines.find((routine) => routine.day), recent: workoutHistory };
-      setState({ kind: 'ready', data });
-    }, scenario === 'yukleme' ? 3000 : 0);
-
+    if (scenario !== 'yukleme') return;
+    const timer = setTimeout(() => setPreview('ready'), 3000);
     return () => clearTimeout(timer);
-  }, [attempt]);
+  }, []);
+
+  useFocusEffect(useCallback(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    function refresh() {
+      clearTimeout(timer);
+      const now = new Date();
+      const next = new Date(now);
+      next.setHours(24, 0, 0, 0);
+      setDate(now);
+      timer = setTimeout(refresh, next.getTime() - now.getTime());
+    }
+    refresh();
+    const listener = AppState.addEventListener('change', (status) => {
+      if (status === 'active') refresh();
+    });
+    return () => { clearTimeout(timer); listener.remove(); };
+  }, []));
 
   function retry() {
-    setState({ kind: 'loading' });
-    setAttempt((previous) => previous + 1);
+    setPreview('ready');
+    if (planning.kind === 'error') retryPlanning();
   }
 
-  return { state, retry };
+  return {
+    kind: preview === 'ready' ? planning.kind : preview,
+    planned: planning.kind === 'ready' && scenario !== 'bos' ? routinesForDay(planning.data.routines, date) : [],
+    recent: scenario === 'bos' ? [] : workoutHistory,
+    retry,
+  };
 }

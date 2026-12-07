@@ -31,10 +31,21 @@ export function Screen({
   title,
   subtitle,
   right,
+  modal = false,
+  aboveScroll,
   children,
-}: PropsWithChildren<{ title?: string; subtitle?: string; right?: ReactNode }>) {
+}: PropsWithChildren<{
+  title?: string;
+  subtitle?: string;
+  right?: ReactNode;
+  modal?: boolean;
+  aboveScroll?: ReactNode;
+}>) {
   return (
-    <SafeAreaView style={styles.screen} edges={title ? ['top', 'left', 'right'] : ['left', 'right', 'bottom']}>
+    <SafeAreaView
+      style={styles.screen}
+      edges={modal ? ['top', 'right', 'bottom', 'left'] : title ? ['top', 'left', 'right'] : ['left', 'right', 'bottom']}
+    >
       {title && (
         <View style={styles.header}>
           <View style={styles.copy}>
@@ -44,7 +55,15 @@ export function Screen({
           {right}
         </View>
       )}
-      <ScrollView contentContainerStyle={styles.content}>{children}</ScrollView>
+      {aboveScroll && <View style={styles.fixedContent}>{aboveScroll}</View>}
+      <ScrollView
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        contentContainerStyle={[styles.content, Boolean(aboveScroll) && styles.contentAfterFixed]}
+      >
+        {children}
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -76,20 +95,23 @@ export function IconTile({ name, accent = false }: { name: IconName; accent?: bo
   );
 }
 
-export function Button({ label, onPress, icon, variant = 'primary', accessibilityLabel }: {
+export function Button({ label, onPress, icon, variant = 'primary', accessibilityLabel, disabled = false }: {
   label: string;
   onPress: () => void;
   icon?: IconName;
   variant?: 'primary' | 'secondary' | 'text';
   accessibilityLabel?: string;
+  disabled?: boolean;
 }) {
   const tint = { primary: color.background, secondary: color.text, text: color.accent }[variant];
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.button, styles[variant], pressed && styles.pressed]}
+      style={({ pressed }) => [styles.button, styles[variant], (pressed || disabled) && styles.pressed]}
     >
       {icon && <MaterialIcons name={icon} size={20} color={tint} accessible={false} />}
       <AppText variant="label" tint={tint} style={styles.buttonLabel}>{label}</AppText>
@@ -138,6 +160,11 @@ const styles = StyleSheet.create({
     width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: space.lg,
     paddingTop: space.lg, paddingBottom: space.xl, gap: space.xl,
   },
+  fixedContent: {
+    width: '100%', maxWidth: 560, alignSelf: 'center', padding: space.lg,
+    borderBottomWidth: 1, borderBottomColor: color.border,
+  },
+  contentAfterFixed: { paddingTop: space.md },
   copy: { flex: 1, gap: space.xs },
   section: { gap: space.sm },
   sectionHeader: {

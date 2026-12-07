@@ -7,6 +7,7 @@ import { useFonts } from 'expo-font';
 import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { PlanningProvider } from '../src/planning/PlanningProvider';
 import { color, space } from '../src/ui/theme';
 
 const fonts = {
@@ -39,11 +40,16 @@ export default function RootLayout() {
       <StatusBar style="light" />
       {loaded || error ? (
         <ThemeProvider value={navigationTheme}>
-          <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="antrenman" options={{ title: 'Aktif antrenman' }} />
-            <Stack.Screen name="kayit/[id]" options={{ title: 'Antrenman detayı' }} />
-          </Stack>
+          <PlanningProvider>
+            <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen name="antrenman" options={{ title: 'Aktif antrenman' }} />
+              <Stack.Screen name="kayit/[id]" options={{ title: 'Antrenman detayı' }} />
+              <Stack.Screen name="rutin" options={{ title: 'Yeni rutin' }} />
+              <Stack.Screen name="yeni-egzersiz" options={{ title: 'Özel egzersiz oluştur' }} />
+              <Stack.Screen name="egzersiz/[id]" options={{ title: 'Egzersiz detayı' }} />
+            </Stack>
+          </PlanningProvider>
         </ThemeProvider>
       ) : (
         <View style={styles.loading} accessibilityLiveRegion="polite" accessibilityState={{ busy: true }}>
