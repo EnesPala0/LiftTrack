@@ -2,6 +2,13 @@
 
 ## 7 Aralık 2026
 
+- Geçmiş, kayıt günü ve egzersize göre filtrelenebiliyor. Detaydan set kg/tekrarları ve not düzenlenebiliyor; silme işlemi açık onay istiyor. iOS ve Android bileşen testlerinde egzersiz filtresi, düzeltmenin saklanması ve onaylı silme sonrası boş geçmiş doğrulandı. Fiziksel cihaz kontrolü bekliyor.
+
+- Rutinli ve serbest antrenmanda gerçekleşen setler, önceki performans, isteğe bağlı dinlenme sayacı ve notlu özet hazır. Kaydedilen setler cihazda saklanıyor ve ana sayfa ile geçmişte gösteriliyor. iOS/Android bileşen akışında kayıt hatasından tekrar deneme, yeniden yükleme ve rutin hedeflerinin korunması doğrulandı. Fiziksel cihaz kontrolü bekliyor.
+
+- Aktif antrenman, geçmiş kaydı, egzersiz detayı ve özel egzersiz formu ortak güvenli alan başlığına geçirildi. Sekmelerde alt boşluğu gezinme çubuğu, detaylarda ekran yönetiyor. iPhone’da ilk açılışın fiziksel kontrolü bekliyor.
+
+- iPhone’da gezinme başlığının rutin adı alanının üzerine bindiği görüldü. Rutin ekranı artık başlığı ve ad alanını aynı güvenli alan düzeninde gösteriyor. Egzersiz kartları set sayısını özetliyor ve aynı anda tek kart açılıyor. Kartlar kapansa da taslak hedefleri korunuyor. Bileşen kontrolünde başlık, gezinme, kartlar arasında geçiş ve geçersiz setin yeniden açılması doğrulandı. Yeni yerleşimin fiziksel iPhone kontrolü bekliyor.
 - Rutin adı alanı kaydırılan bölümün üstünde sabitlendi. İlk setin geçerli hedefleri yeni sete otomatik geliyor. **İlk seti diğerlerine uygula** düğmesi aynı egzersizdeki mevcut setleri dolduruyor. Setler ayrı ayrı düzenlenebiliyor.
 - Yerleşik egzersizler yaygın İngilizce adlarla gösteriliyor. Egzersiz araması Türkçe adları da eşleştiriyor. Egzersiz kimlikleri korunduğu için kayıtlı rutinler yeni adları gösteriyor.
 - Egzersiz kütüphanesinde ad ve ekipman araması, kas grubu filtresi, özel egzersiz oluşturma ve egzersiz bilgilerini görüntüleme hazır.

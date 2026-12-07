@@ -12,6 +12,8 @@ const PlanningContext = createContext<{
   state: PlanningState;
   exercises: Exercise[];
   retry: () => void;
+  editRecord: (record: WorkoutRecord) => Promise<void>;
+  deleteRecord: (id: string) => Promise<void>;
   saveRecord: (record: WorkoutRecord) => Promise<void>;
   saveRoutine: (routine: Routine) => Promise<void>;
   addExercise: (exercise: Exercise) => Promise<void>;
@@ -60,6 +62,17 @@ export function PlanningProvider({ children }: PropsWithChildren) {
     return update(data => ({ ...data, records: [record, ...(data.records ?? []).filter(item => item.id !== record.id)] }));
   }
 
+  function editRecord(record: WorkoutRecord) {
+    return update(data => {
+      if (!data.records?.some(item => item.id === record.id)) throw new Error('Record missing');
+      return { ...data, records: data.records.map(item => item.id === record.id ? record : item) };
+    });
+  }
+
+  function deleteRecord(id: string) {
+    return update(data => ({ ...data, records: (data.records ?? []).filter(item => item.id !== id) }));
+  }
+
   function saveRoutine(routine: Routine) {
     return update((data) => ({
       ...data,
@@ -75,7 +88,7 @@ export function PlanningProvider({ children }: PropsWithChildren) {
 
   const exercises = state.kind === 'ready' ? [...catalog, ...state.data.customExercises] : catalog;
   return (
-    <PlanningContext.Provider value={{ state, exercises, retry, saveRecord, saveRoutine, addExercise }}>
+    <PlanningContext.Provider value={{ state, exercises, retry, editRecord, deleteRecord, saveRecord, saveRoutine, addExercise }}>
       {children}
     </PlanningContext.Provider>
   );
