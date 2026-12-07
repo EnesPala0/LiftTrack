@@ -1,3 +1,4 @@
+import { validRecord } from '../workouts/record';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { equipmentOptions, muscleGroups, weekdays, type Exercise, type PlanningData, type Routine } from './model';
 
@@ -31,6 +32,7 @@ export async function loadPlanning(): Promise<PlanningData> {
 
   const data: PlanningData | null = JSON.parse(raw);
   if (!data || !Array.isArray(data.routines) || !Array.isArray(data.customExercises)
+    || (data.records !== undefined && (!Array.isArray(data.records) || !data.records.every(validRecord)))
     || !data.routines.every(validRoutine) || !data.customExercises.every(validExercise)) {
     throw new Error('Invalid planning data');
   }

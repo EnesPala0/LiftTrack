@@ -1,3 +1,4 @@
+import type { WorkoutRecord } from '../workouts/record';
 import { createContext, type PropsWithChildren, useContext, useEffect, useRef, useState } from 'react';
 import { catalog } from './catalog';
 import type { Exercise, PlanningData, Routine } from './model';
@@ -11,6 +12,7 @@ const PlanningContext = createContext<{
   state: PlanningState;
   exercises: Exercise[];
   retry: () => void;
+  saveRecord: (record: WorkoutRecord) => Promise<void>;
   saveRoutine: (routine: Routine) => Promise<void>;
   addExercise: (exercise: Exercise) => Promise<void>;
 } | null>(null);
@@ -54,6 +56,10 @@ export function PlanningProvider({ children }: PropsWithChildren) {
     return pending;
   }
 
+  function saveRecord(record: WorkoutRecord) {
+    return update(data => ({ ...data, records: [record, ...(data.records ?? []).filter(item => item.id !== record.id)] }));
+  }
+
   function saveRoutine(routine: Routine) {
     return update((data) => ({
       ...data,
@@ -69,7 +75,7 @@ export function PlanningProvider({ children }: PropsWithChildren) {
 
   const exercises = state.kind === 'ready' ? [...catalog, ...state.data.customExercises] : catalog;
   return (
-    <PlanningContext.Provider value={{ state, exercises, retry, saveRoutine, addExercise }}>
+    <PlanningContext.Provider value={{ state, exercises, retry, saveRecord, saveRoutine, addExercise }}>
       {children}
     </PlanningContext.Provider>
   );

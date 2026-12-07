@@ -34,14 +34,14 @@ export default function HomeScreen() {
           )}
         </Section>
       )}
-      <Section
-        title="Örnek geçmiş"
+      {kind === 'ready' && <Section
+        title="Son antrenmanlar"
         action={<Button label="Tüm geçmiş" variant="text" onPress={() => router.navigate('/gecmis')} />}
       >
         {recent.length ? <HistoryList records={recent} /> : (
           <Feedback kind="empty" title="Henüz antrenman kaydı yok" message="Tamamladığın antrenmanlar burada görünür." />
         )}
-      </Section>
+      </Section>}
     </Screen>
   );
 }

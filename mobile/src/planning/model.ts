@@ -1,3 +1,4 @@
+import type { WorkoutRecord } from '../workouts/record';
 export const weekdays = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'] as const;
 export type Weekday = (typeof weekdays)[number];
 
@@ -22,9 +23,9 @@ export type Routine = {
   exercises: { exerciseId: string; targets: SetTarget[] }[];
 };
 
-export type PlanningData = { routines: Routine[]; customExercises: Exercise[] };
+export type PlanningData = { routines: Routine[]; customExercises: Exercise[]; records?: WorkoutRecord[] };
 
-export function localId(prefix: 'routine' | 'custom') {
+export function localId(prefix: 'routine' | 'custom' | 'workout') {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
 

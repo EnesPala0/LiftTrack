@@ -5,7 +5,7 @@ import { usePlanning } from '../planning/PlanningProvider';
 import type { Routine } from '../planning/model';
 import { AppText, Button, Card, IconTile, Section } from '../ui/components';
 import { color, space } from '../ui/theme';
-import type { WorkoutRecord } from './mock';
+import type { WorkoutRecord } from './record';
 
 const workoutDate = new Intl.DateTimeFormat('tr-TR', {
   day: 'numeric',

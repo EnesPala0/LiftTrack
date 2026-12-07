@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { routinesForDay } from '../planning/model';
 import { usePlanning } from '../planning/PlanningProvider';
-import { workoutHistory } from './mock';
 
 const scenario = __DEV__ ? process.env.EXPO_PUBLIC_LIFTTRACK_HOME_SCENARIO : undefined;
 
@@ -45,7 +44,7 @@ export function useHomeData() {
   return {
     kind: preview === 'ready' ? planning.kind : preview,
     planned: planning.kind === 'ready' && scenario !== 'bos' ? routinesForDay(planning.data.routines, date) : [],
-    recent: scenario === 'bos' ? [] : workoutHistory,
+    recent: planning.kind === 'ready' && scenario !== 'bos' ? (planning.data.records ?? []).slice(0, 3) : [],
     retry,
   };
 }

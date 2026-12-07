@@ -1,41 +1,134 @@
-import { DetailScreen } from '../src/ui/DetailScreen';
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { Keyboard, View } from 'react-native';
+import { ExerciseList } from '../src/planning/ExerciseList';
 import { usePlanning } from '../src/planning/PlanningProvider';
-import { AppText, Feedback } from '../src/ui/components';
-import { color } from '../src/ui/theme';
+import { localId, parseTarget, type Routine, type SetTarget } from '../src/planning/model';
+import { useSave } from '../src/planning/useSave';
+import { AppText, Button, Feedback, Section } from '../src/ui/components';
+import { DetailScreen } from '../src/ui/DetailScreen';
+import { TextField } from '../src/ui/fields';
+import { space } from '../src/ui/theme';
 import { ExerciseSets } from '../src/workouts/cards';
+import type { WorkoutRecord } from '../src/workouts/record';
+
+type SetEntry = { target?: SetTarget; kg: string; reps: string; done: boolean };
+type Movement = { id: string; name: string; sets: SetEntry[] };
+const newSet = (target?: SetTarget): SetEntry => ({ target, kg: '', reps: '', done: false });
 
 export default function WorkoutScreen() {
   const { rutin } = useLocalSearchParams<{ rutin?: string }>();
-  const { state, exercises, retry } = usePlanning();
-  const routine = state.kind === 'ready' ? state.data.routines.find((item) => item.id === rutin) : undefined;
-
-  if (rutin && state.kind === 'loading') {
-    return <DetailScreen title="Aktif antrenman" fallback="/"><Feedback kind="loading" title="Rutin yükleniyor…" /></DetailScreen>;
+  const { state, retry } = usePlanning();
+  const routine = state.kind === 'ready' ? state.data.routines.find(r => r.id === rutin) : undefined;
+  if (state.kind === 'ready' && (!rutin || routine)) {
+    return <Session key={rutin ?? 'empty'} routine={routine} history={state.data.records ?? []} />;
   }
-  if (rutin && state.kind === 'error') {
-    return <DetailScreen title="Aktif antrenman" fallback="/"><Feedback kind="error" title="Rutin yüklenemedi" onRetry={retry} /></DetailScreen>;
+  return <DetailScreen title="Aktif antrenman" fallback="/">
+    {state.kind === 'loading' ? <Feedback kind="loading" title="Antrenman yükleniyor…" /> :
+      <Feedback kind="error" title={state.kind === 'error' ? 'Antrenman yüklenemedi' : 'Rutin bulunamadı'} onRetry={state.kind === 'error' ? retry : undefined} />}
+  </DetailScreen>;
+}
+
+function RestTimer() {
+  const [end, setEnd] = useState(0);
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    if (!end) return;
+    const timer = setInterval(() => {
+      const time = Date.now();
+      setNow(time);
+      if (time >= end) setEnd(0);
+    }, 500);
+    return () => clearInterval(timer);
+  }, [end]);
+  return <Section title="Dinlenme">
+    {end > 0 ? <Button variant="secondary" label={Math.max(0, Math.ceil((end - now) / 1000)) + ' sn · Durdur'} onPress={() => setEnd(0)} /> :
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
+        {[60, 90, 120].map(seconds => <Button key={seconds} variant="secondary" label={seconds + ' sn'} onPress={() => {
+          const time = Date.now();
+          setNow(time);
+          setEnd(time + seconds * 1000);
+        }} />)}
+      </View>}
+  </Section>;
+}
+
+function Session({ routine, history }: { routine?: Routine; history: WorkoutRecord[] }) {
+  const { exercises, saveRecord } = usePlanning();
+  const { save, saving, saveFailed } = useSave();
+  const router = useRouter();
+  const [start] = useState(Date.now);
+  const [id] = useState(() => localId('workout'));
+  const [movements, setMovements] = useState<Movement[]>(() => (routine?.exercises ?? []).map(e => ({
+    id: e.exerciseId, name: exercises.find(x => x.id === e.exerciseId)?.name ?? 'Egzersiz',
+    sets: e.targets.map(newSet),
+  })));
+  const [picking, setPicking] = useState(false);
+  const [error, setError] = useState('');
+  const [summary, setSummary] = useState<WorkoutRecord>();
+  const [note, setNote] = useState('');
+
+  function changeSets(id: string, change: (sets: SetEntry[]) => SetEntry[]) {
+    setError('');
+    setMovements(items => items.map(m => m.id === id ? { ...m, sets: change(m.sets) } : m));
+  }
+  function patch(id: string, index: number, values: Partial<SetEntry>) {
+    changeSets(id, sets => sets.map((s, i) => i === index ? { ...s, ...values } : s));
+  }
+  function review() {
+    const completed = movements.map(m => ({
+      exerciseId: m.id, name: m.name, sets: m.sets.filter(s => s.done).map(s => parseTarget(s.kg, s.reps)!),
+    })).filter(m => m.sets.length);
+    if (!completed.length) { setError('Özet için en az bir seti tamamla.'); return; }
+    Keyboard.dismiss();
+    const date = new Date(start);
+    const day = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+    setSummary({ id, title: routine?.title ?? 'Serbest antrenman', date: day,
+      durationMinutes: Math.round((Date.now() - start) / 60000), exercises: completed });
   }
 
-  return (
-    <DetailScreen title="Aktif antrenman" fallback="/">
-      {routine ? (
-        <>
-          <AppText accessibilityRole="header" variant="heading">{routine.title}</AppText>
-          <AppText tint={color.muted}>Antrenman başladı. Rutin hedefleri aşağıda.</AppText>
-          {routine.exercises.map(({ exerciseId, targets }) => (
-            <ExerciseSets
-              key={exerciseId}
-              name={exercises.find(({ id }) => id === exerciseId)?.name ?? 'Egzersiz'}
-              sets={targets}
-            />
-          ))}
-        </>
-      ) : rutin ? (
-        <Feedback kind="error" title="Rutin bulunamadı" />
-      ) : (
-        <Feedback kind="empty" title="Boş antrenman başladı" message="Set kaydı bu prototipte henüz hazır değil." />
-      )}
-    </DetailScreen>
-  );
+  if (summary) return <DetailScreen title="Antrenman özeti" fallback="/">
+    <AppText variant="heading">{summary.title}</AppText>
+    <AppText>{summary.durationMinutes} dk · Tamamlanan setler</AppText>
+    {summary.exercises.map(e => <ExerciseSets key={e.exerciseId} name={e.name} sets={e.sets} />)}
+    <TextField label="Antrenman notu (isteğe bağlı)" value={note} onChangeText={setNote} multiline />
+    {saveFailed && <Feedback kind="error" title="Kaydedilemedi. Tekrar dene." />}
+    <Button label="Antrenmanı kaydet" disabled={saving} onPress={() => void save(
+      () => saveRecord({ ...summary, note: note.trim() || undefined }),
+      () => router.replace({ pathname: '/kayit/[id]', params: { id } }),
+    )} />
+    <Button label="Setlere dön" variant="secondary" disabled={saving} onPress={() => setSummary(undefined)} />
+  </DetailScreen>;
+
+  return <DetailScreen title="Aktif antrenman" fallback="/">
+    <AppText variant="heading">{routine?.title ?? 'Serbest antrenman'}</AppText>
+    {movements.length === 0 && <Feedback kind="empty" title="İlk egzersizini ekle" />}
+    <Button label={picking ? 'Seçimi kapat' : 'Egzersiz ekle'} variant="secondary" onPress={() => setPicking(!picking)} />
+    {picking && <ExerciseList picking exercises={exercises.filter(e => !movements.some(m => m.id === e.id))} onSelect={e => {
+      Keyboard.dismiss();
+      setMovements(items => items.some(m => m.id === e.id) ? items : [...items, { id: e.id, name: e.name, sets: [newSet()] }]);
+      setPicking(false);
+    }} />}
+    {movements.map(m => {
+      const previous = history.find(r => r.exercises.some(e => e.exerciseId === m.id))?.exercises.find(e => e.exerciseId === m.id);
+      return <Section key={m.id} title={m.name}>
+        {m.sets.map((s, i) => {
+          const last = previous?.sets[i];
+          return <View key={i} style={{ gap: space.sm }}>
+            <AppText variant="title">Set {i + 1}</AppText>
+            {s.target && <AppText>Hedef · {s.target.kg} kg × {s.target.reps}</AppText>}
+            {last && <AppText>Önceki · {last.kg} kg × {last.reps}</AppText>}
+            <TextField label="Gerçekleşen kg" numeric keyboardType="decimal-pad" editable={!s.done} value={s.kg} onChangeText={kg => patch(m.id, i, { kg })} />
+            <TextField label="Gerçekleşen tekrar" numeric keyboardType="number-pad" editable={!s.done} value={s.reps} onChangeText={reps => patch(m.id, i, { reps })} />
+            <Button label={s.done ? 'Tamamlandı · Düzenle' : 'Seti tamamla'} variant="secondary"
+              disabled={!s.done && !parseTarget(s.kg, s.reps)} onPress={() => { Keyboard.dismiss(); patch(m.id, i, { done: !s.done }); }} />
+          </View>;
+        })}
+        <Button label="Set ekle" variant="text" onPress={() => changeSets(m.id, sets => [...sets, newSet()])} />
+      </Section>;
+    })}
+    {movements.length > 0 && <RestTimer />}
+    {error && <Feedback kind="error" title={error} />}
+    <Button label="Tamamlanan setleri gözden geçir" onPress={review} />
+  </DetailScreen>;
 }
