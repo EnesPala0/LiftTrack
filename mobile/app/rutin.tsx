@@ -1,40 +1,52 @@
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { type ComponentProps, useRef, useState } from 'react';
 import { Keyboard, Modal, StyleSheet, View } from 'react-native';
-import { AppText, Button, Card, Feedback, Screen, Section } from '../src/ui/components';
+import { AppText, Button, Feedback, Screen, Section } from '../src/ui/components';
 import { Choice, IconButton, TextField } from '../src/ui/fields';
 import { color, space } from '../src/ui/theme';
 import { ExerciseList } from '../src/planning/ExerciseList';
 import { usePlanning } from '../src/planning/PlanningProvider';
+import { type DraftSet, RoutineExerciseCard } from '../src/planning/RoutineExerciseCard';
 import { localId, parseTarget, weekdays, type Exercise, type Routine, type SetTarget, type Weekday } from '../src/planning/model';
 import { useSave } from '../src/planning/useSave';
 
-type DraftSet = { key: number; kg: string; reps: string };
 type DraftExercise = { exerciseId: string; targets: DraftSet[] };
+type RoutineHeader = Pick<ComponentProps<typeof Screen>, 'title' | 'left' | 'bottomInset'>;
 const days = [...weekdays.slice(1), weekdays[0]];
 const dayLabels = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
 
 export default function RoutineRoute() {
+  const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { state, retry } = usePlanning();
   const routine = state.kind === 'ready' ? state.data.routines.find((item) => item.id === id) : undefined;
 
+  function goBack() {
+    Keyboard.dismiss();
+    if (router.canGoBack()) router.back();
+    else router.replace('/rutinler');
+  }
+
+  const header = {
+    title: id ? 'Rutini düzenle' : 'Yeni rutin',
+    left: <IconButton name="arrow-back" label="Geri" onPress={goBack} />,
+    bottomInset: true,
+  };
+
+  if (state.kind === 'ready' && (!id || routine)) {
+    return <RoutineEditor key={id ?? 'new'} routine={routine} header={header} onDone={goBack} />;
+  }
+
   return (
-    <>
-      <Stack.Screen options={{ title: id ? 'Rutini düzenle' : 'Yeni rutin' }} />
-      {state.kind === 'loading' && <Screen><Feedback kind="loading" title="Rutinler yükleniyor…" /></Screen>}
-      {state.kind === 'error' && <Screen><Feedback kind="error" title="Rutinler yüklenemedi" onRetry={retry} /></Screen>}
-      {state.kind === 'ready' && (
-        id && !routine
-          ? <Screen><Feedback kind="error" title="Rutin bulunamadı" /></Screen>
-          : <RoutineEditor key={id ?? 'new'} routine={routine} />
-      )}
-    </>
+    <Screen {...header}>
+      {state.kind === 'loading' && <Feedback kind="loading" title="Rutinler yükleniyor…" />}
+      {state.kind === 'error' && <Feedback kind="error" title="Rutinler yüklenemedi" onRetry={retry} />}
+      {state.kind === 'ready' && <Feedback kind="error" title="Rutin bulunamadı" />}
+    </Screen>
   );
 }
 
-function RoutineEditor({ routine }: { routine?: Routine }) {
-  const router = useRouter();
+function RoutineEditor({ routine, header, onDone }: { routine?: Routine; header: RoutineHeader; onDone: () => void }) {
   const { exercises, saveRoutine } = usePlanning();
   const { saving, saveFailed, save } = useSave();
   const [title, setTitle] = useState(routine?.title ?? '');
@@ -46,6 +58,7 @@ function RoutineEditor({ routine }: { routine?: Routine }) {
   const [id] = useState(() => routine?.id ?? localId('routine'));
   const nextSet = useRef(Math.max(0, ...draft.map(({ targets }) => targets.length)));
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [expandedId, setExpandedId] = useState<string>();
   const [validation, setValidation] = useState('');
   const available = exercises.filter(({ id: exerciseId }) => !draft.some((item) => item.exerciseId === exerciseId));
 
@@ -60,7 +73,19 @@ function RoutineEditor({ routine }: { routine?: Routine }) {
         ? items
         : [...items, { exerciseId: exercise.id, targets: [target] }]
     ));
+    setExpandedId(exercise.id);
     setPickerOpen(false);
+  }
+
+  function toggleExercise(exerciseId: string) {
+    Keyboard.dismiss();
+    setExpandedId((current) => current === exerciseId ? undefined : exerciseId);
+  }
+
+  function removeExercise(exerciseId: string) {
+    Keyboard.dismiss();
+    setDraft((items) => items.filter((item) => item.exerciseId !== exerciseId));
+    setExpandedId((current) => current === exerciseId ? undefined : current);
   }
 
   function updateTargets(exerciseId: string, change: (targets: DraftSet[]) => DraftSet[]) {
@@ -81,6 +106,7 @@ function RoutineEditor({ routine }: { routine?: Routine }) {
         const target = parseTarget(set.kg, set.reps);
         if (!target) {
           const name = exercises.find((exercise) => exercise.id === item.exerciseId)?.name;
+          setExpandedId(item.exerciseId);
           setValidation(`${name ?? 'Egzersiz'}, set ${index + 1} için geçerli bir kg ve pozitif tam sayı tekrar gir.`);
           return;
         }
@@ -91,12 +117,12 @@ function RoutineEditor({ routine }: { routine?: Routine }) {
 
     setValidation('');
     Keyboard.dismiss();
-    void save(() => saveRoutine({ id, title: cleanTitle, day, exercises: savedExercises }), () => router.back());
+    void save(() => saveRoutine({ id, title: cleanTitle, day, exercises: savedExercises }), onDone);
   }
 
   return (
     <>
-      <Screen aboveScroll={
+      <Screen {...header} aboveScroll={
         <TextField
           label="Rutin adı"
           placeholder="Örn. Bacak günü"
@@ -121,83 +147,27 @@ function RoutineEditor({ routine }: { routine?: Routine }) {
             ))}
           </View>
         </Section>
-        <Section title="Egzersizler">
-          {draft.map(({ exerciseId, targets }) => {
-            const name = exercises.find((exercise) => exercise.id === exerciseId)?.name ?? 'Egzersiz';
-            const first = targets[0];
-            const canCopy = !!parseTarget(first.kg, first.reps);
-            return (
-              <Card key={exerciseId}>
-                <View style={styles.exercise}>
-                  <View style={styles.row}>
-                    <AppText variant="title" style={styles.grow}>{name}</AppText>
-                    <IconButton
-                      name="close"
-                      label={`${name} egzersizini çıkar`}
-                      onPress={() => setDraft((items) => items.filter((item) => item.exerciseId !== exerciseId))}
-                    />
-                  </View>
-                  {targets.map((target, index) => (
-                    <View style={styles.target} key={target.key}>
-                      <View style={styles.row}>
-                        <AppText variant="mono" tint={color.muted} style={styles.grow}>Set {index + 1}</AppText>
-                        {targets.length > 1 && (
-                          <IconButton
-                            name="remove"
-                            label={`${name}, set ${index + 1} sil`}
-                            onPress={() => updateTargets(exerciseId, (items) => items.filter(({ key }) => key !== target.key))}
-                          />
-                        )}
-                      </View>
-                      <View style={styles.row}>
-                        {(['kg', 'reps'] as const).map((field) => {
-                          const label = field === 'kg' ? 'Hedef kg' : 'Hedef tekrar';
-                          return (
-                            <View key={field} style={styles.grow}>
-                              <TextField
-                                label={label}
-                                accessibilityLabel={`${name}, set ${index + 1}, ${label}`}
-                                numeric
-                                inputMode={field === 'kg' ? 'decimal' : 'numeric'}
-                                value={target[field]}
-                                onChangeText={(value) => updateTargets(exerciseId, (items) => items.map((item) => (
-                                  item.key === target.key ? { ...item, [field]: value } : item
-                                )))}
-                              />
-                            </View>
-                          );
-                        })}
-                      </View>
-                      {index === 0 && targets.length > 1 && (
-                        <Button
-                          variant="secondary"
-                          icon="content-copy"
-                          label="İlk seti diğerlerine uygula"
-                          accessibilityLabel={`${name}, ilk seti diğerlerine uygula`}
-                          disabled={!canCopy}
-                          onPress={() => updateTargets(exerciseId, ([source, ...rest]) => [
-                            source,
-                            ...rest.map((set) => ({ ...set, kg: source.kg, reps: source.reps })),
-                          ])}
-                        />
-                      )}
-                    </View>
-                  ))}
-                  <Button variant="secondary" icon="add" label="Set ekle" onPress={() => {
-                    const target = newSet();
-                    updateTargets(exerciseId, (items) => [
-                      ...items,
-                      canCopy ? { ...target, kg: first.kg, reps: first.reps } : target,
-                    ]);
-                  }} />
-                </View>
-              </Card>
-            );
-          })}
-          <Button variant="secondary" icon="add" label="Egzersiz ekle" onPress={() => {
-            Keyboard.dismiss();
-            setPickerOpen(true);
-          }} />
+        <Section
+          title="Egzersizler"
+          action={(
+            <Button variant="secondary" icon="add" label="Egzersiz ekle" onPress={() => {
+              Keyboard.dismiss();
+              setPickerOpen(true);
+            }} />
+          )}
+        >
+          {draft.map(({ exerciseId, targets }) => (
+            <RoutineExerciseCard
+              key={exerciseId}
+              name={exercises.find((exercise) => exercise.id === exerciseId)?.name ?? 'Egzersiz'}
+              targets={targets}
+              expanded={expandedId === exerciseId}
+              onToggle={() => toggleExercise(exerciseId)}
+              onRemove={() => removeExercise(exerciseId)}
+              onChange={(change) => updateTargets(exerciseId, change)}
+              makeSet={newSet}
+            />
+          ))}
         </Section>
         {validation ? <Feedback kind="error" title={validation} /> : null}
         {saveFailed && <Feedback kind="error" title="Rutin kaydedilemedi" message="Girdilerin duruyor. Kaydetmeyi tekrar dene." />}
@@ -205,7 +175,7 @@ function RoutineEditor({ routine }: { routine?: Routine }) {
       </Screen>
       {pickerOpen && (
         <Modal onRequestClose={() => setPickerOpen(false)} animationType="slide" presentationStyle="fullScreen">
-          <Screen title="Egzersiz seç" modal right={<IconButton name="close" label="Seçimi kapat" onPress={() => setPickerOpen(false)} />}>
+          <Screen title="Egzersiz seç" bottomInset right={<IconButton name="close" label="Seçimi kapat" onPress={() => setPickerOpen(false)} />}>
             <ExerciseList exercises={available} onSelect={addExercise} picking />
           </Screen>
         </Modal>
@@ -216,8 +186,4 @@ function RoutineEditor({ routine }: { routine?: Routine }) {
 
 const styles = StyleSheet.create({
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  exercise: { padding: space.md, gap: space.md },
-  target: { borderTopWidth: 1, borderTopColor: color.border, paddingTop: space.sm, gap: space.xs },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  grow: { flex: 1 },
 });

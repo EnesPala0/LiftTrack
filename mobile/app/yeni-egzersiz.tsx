@@ -1,10 +1,11 @@
+import { DetailScreen } from '../src/ui/DetailScreen';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { usePlanning } from '../src/planning/PlanningProvider';
 import { equipmentOptions, localId, muscleGroups, searchText, type Exercise } from '../src/planning/model';
 import { useSave } from '../src/planning/useSave';
-import { Button, Feedback, Screen, Section } from '../src/ui/components';
+import { Button, Feedback, Section } from '../src/ui/components';
 import { Choice, TextField } from '../src/ui/fields';
 import { space } from '../src/ui/theme';
 
@@ -35,7 +36,7 @@ export default function CreateExerciseScreen() {
   }
 
   return (
-    <Screen>
+    <DetailScreen title="Özel egzersiz oluştur" fallback="/egzersizler">
       {state.kind === 'loading' && <Feedback kind="loading" title="Egzersizler yükleniyor…" />}
       {state.kind === 'error' && <Feedback kind="error" title="Egzersizler yüklenemedi" onRetry={retry} />}
       {state.kind === 'ready' && (
@@ -57,7 +58,7 @@ export default function CreateExerciseScreen() {
           <Button label={saving ? 'Kaydediliyor…' : 'Egzersizi kaydet'} disabled={saving} onPress={submit} />
         </>
       )}
-    </Screen>
+    </DetailScreen>
   );
 }
 

@@ -10,7 +10,7 @@ import {
   View,
   type TextProps,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { color, fallbackFont, radius, space, type } from './theme';
 
 export type IconName = ComponentProps<typeof MaterialIcons>['name'];
@@ -30,24 +30,27 @@ export function AppText({
 export function Screen({
   title,
   subtitle,
+  left,
   right,
-  modal = false,
+  bottomInset = false,
   aboveScroll,
   children,
 }: PropsWithChildren<{
-  title?: string;
+  title: string;
   subtitle?: string;
+  left?: ReactNode;
   right?: ReactNode;
-  modal?: boolean;
+  bottomInset?: boolean;
   aboveScroll?: ReactNode;
 }>) {
+  const edges: Edge[] = ['left', 'right', 'top'];
+  if (bottomInset) edges.push('bottom');
+
   return (
-    <SafeAreaView
-      style={styles.screen}
-      edges={modal ? ['top', 'right', 'bottom', 'left'] : title ? ['top', 'left', 'right'] : ['left', 'right', 'bottom']}
-    >
+    <SafeAreaView style={styles.screen} edges={edges}>
       {title && (
         <View style={styles.header}>
+          {left}
           <View style={styles.copy}>
             {subtitle && <AppText variant="small" tint={color.muted}>{subtitle}</AppText>}
             <AppText accessibilityRole="header" variant="heading">{title}</AppText>
@@ -57,6 +60,8 @@ export function Screen({
       )}
       {aboveScroll && <View style={styles.fixedContent}>{aboveScroll}</View>}
       <ScrollView
+        contentInsetAdjustmentBehavior="never"
+        automaticallyAdjustContentInsets={false}
         automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"

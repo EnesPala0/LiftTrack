@@ -1,6 +1,7 @@
+import { DetailScreen } from '../src/ui/DetailScreen';
 import { useLocalSearchParams } from 'expo-router';
 import { usePlanning } from '../src/planning/PlanningProvider';
-import { AppText, Feedback, Screen } from '../src/ui/components';
+import { AppText, Feedback } from '../src/ui/components';
 import { color } from '../src/ui/theme';
 import { ExerciseSets } from '../src/workouts/cards';
 
@@ -10,14 +11,14 @@ export default function WorkoutScreen() {
   const routine = state.kind === 'ready' ? state.data.routines.find((item) => item.id === rutin) : undefined;
 
   if (rutin && state.kind === 'loading') {
-    return <Screen><Feedback kind="loading" title="Rutin yükleniyor…" /></Screen>;
+    return <DetailScreen title="Aktif antrenman" fallback="/"><Feedback kind="loading" title="Rutin yükleniyor…" /></DetailScreen>;
   }
   if (rutin && state.kind === 'error') {
-    return <Screen><Feedback kind="error" title="Rutin yüklenemedi" onRetry={retry} /></Screen>;
+    return <DetailScreen title="Aktif antrenman" fallback="/"><Feedback kind="error" title="Rutin yüklenemedi" onRetry={retry} /></DetailScreen>;
   }
 
   return (
-    <Screen>
+    <DetailScreen title="Aktif antrenman" fallback="/">
       {routine ? (
         <>
           <AppText accessibilityRole="header" variant="heading">{routine.title}</AppText>
@@ -35,6 +36,6 @@ export default function WorkoutScreen() {
       ) : (
         <Feedback kind="empty" title="Boş antrenman başladı" message="Set kaydı bu prototipte henüz hazır değil." />
       )}
-    </Screen>
+    </DetailScreen>
   );
 }

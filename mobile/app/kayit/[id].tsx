@@ -1,5 +1,6 @@
+import { DetailScreen } from '../../src/ui/DetailScreen';
 import { useLocalSearchParams } from 'expo-router';
-import { AppText, Feedback, Screen } from '../../src/ui/components';
+import { AppText, Feedback } from '../../src/ui/components';
 import { color } from '../../src/ui/theme';
 import { ExerciseSets, formatWorkoutDate } from '../../src/workouts/cards';
 import { workoutHistory } from '../../src/workouts/mock';
@@ -9,7 +10,7 @@ export default function WorkoutDetailScreen() {
   const record = workoutHistory.find((item) => item.id === id);
 
   return (
-    <Screen>
+    <DetailScreen title="Antrenman detayı" fallback="/gecmis">
       {record ? (
         <>
           <AppText accessibilityRole="header" variant="heading">{record.title}</AppText>
@@ -20,6 +21,6 @@ export default function WorkoutDetailScreen() {
       ) : (
         <Feedback kind="error" title="Antrenman kaydı bulunamadı" />
       )}
-    </Screen>
+    </DetailScreen>
   );
 }

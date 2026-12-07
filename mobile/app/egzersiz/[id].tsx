@@ -1,6 +1,7 @@
+import { DetailScreen } from '../../src/ui/DetailScreen';
 import { useLocalSearchParams } from 'expo-router';
 import { usePlanning } from '../../src/planning/PlanningProvider';
-import { AppText, Feedback, Screen, Section } from '../../src/ui/components';
+import { AppText, Feedback, Section } from '../../src/ui/components';
 import { color } from '../../src/ui/theme';
 
 export default function ExerciseDetailsScreen() {
@@ -9,7 +10,7 @@ export default function ExerciseDetailsScreen() {
   const exercise = exercises.find((item) => item.id === id);
 
   return (
-    <Screen>
+    <DetailScreen title="Egzersiz detayı" fallback="/egzersizler">
       {state.kind === 'loading' && <Feedback kind="loading" title="Egzersiz yükleniyor…" />}
       {state.kind === 'error' && <Feedback kind="error" title="Egzersiz yüklenemedi" onRetry={retry} />}
       {state.kind === 'ready' && (exercise ? (
@@ -18,6 +19,6 @@ export default function ExerciseDetailsScreen() {
           {exercise.notes && <AppText>{exercise.notes}</AppText>}
         </Section>
       ) : <Feedback kind="error" title="Egzersiz bulunamadı" />)}
-    </Screen>
+    </DetailScreen>
   );
 }

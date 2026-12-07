@@ -41,14 +41,7 @@ export default function RootLayout() {
       {loaded || error ? (
         <ThemeProvider value={navigationTheme}>
           <PlanningProvider>
-            <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-              <Stack.Screen name="antrenman" options={{ title: 'Aktif antrenman' }} />
-              <Stack.Screen name="kayit/[id]" options={{ title: 'Antrenman detayı' }} />
-              <Stack.Screen name="rutin" options={{ title: 'Yeni rutin' }} />
-              <Stack.Screen name="yeni-egzersiz" options={{ title: 'Özel egzersiz oluştur' }} />
-              <Stack.Screen name="egzersiz/[id]" options={{ title: 'Egzersiz detayı' }} />
-            </Stack>
+            <Stack screenOptions={{ headerShown: false }} />
           </PlanningProvider>
         </ThemeProvider>
       ) : (
