@@ -2,6 +2,8 @@
 
 ## 7 Aralık 2026
 
+- Egzersiz detayında kayıtlı set geçmişi, en yüksek kg (eşitlikte tekrar) ve son iki antrenman karşılaştırması gösteriliyor. iOS/Android bileşen testleri düzenlenmiş kayıt, iki antrenman farkı, detaya geçiş ve silme sonrası boş durumu doğruladı. Fiziksel cihaz testi bekliyor.
+
 - Geçmiş, kayıt günü ve egzersize göre filtrelenebiliyor. Detaydan set kg/tekrarları ve not düzenlenebiliyor; silme işlemi açık onay istiyor. iOS ve Android bileşen testlerinde egzersiz filtresi, düzeltmenin saklanması ve onaylı silme sonrası boş geçmiş doğrulandı. Fiziksel cihaz kontrolü bekliyor.
 
 - Rutinli ve serbest antrenmanda gerçekleşen setler, önceki performans, isteğe bağlı dinlenme sayacı ve notlu özet hazır. Kaydedilen setler cihazda saklanıyor ve ana sayfa ile geçmişte gösteriliyor. iOS/Android bileşen akışında kayıt hatasından tekrar deneme, yeniden yükleme ve rutin hedeflerinin korunması doğrulandı. Fiziksel cihaz kontrolü bekliyor.

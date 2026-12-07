@@ -1,3 +1,4 @@
+import { ExerciseProgress } from '../../src/workouts/ExerciseProgress';
 import { DetailScreen } from '../../src/ui/DetailScreen';
 import { useLocalSearchParams } from 'expo-router';
 import { usePlanning } from '../../src/planning/PlanningProvider';
@@ -14,10 +15,11 @@ export default function ExerciseDetailsScreen() {
       {state.kind === 'loading' && <Feedback kind="loading" title="Egzersiz yükleniyor…" />}
       {state.kind === 'error' && <Feedback kind="error" title="Egzersiz yüklenemedi" onRetry={retry} />}
       {state.kind === 'ready' && (exercise ? (
-        <Section title={exercise.name}>
+        <><Section title={exercise.name}>
           <AppText tint={color.muted}>{exercise.group} · {exercise.equipment}</AppText>
           {exercise.notes && <AppText>{exercise.notes}</AppText>}
         </Section>
+        <ExerciseProgress key={exercise.id} exerciseId={exercise.id} records={state.data.records ?? []} /></>
       ) : <Feedback kind="error" title="Egzersiz bulunamadı" />)}
     </DetailScreen>
   );
