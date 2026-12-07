@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { usePlanning } from '../../src/planning/PlanningProvider';
 import { Button, Feedback, Screen, Section } from '../../src/ui/components';
+import { Suggestions } from '../../src/planning/Suggestions';
 import { RoutineCard } from '../../src/workouts/cards';
 
 export default function RoutinesScreen() {
@@ -21,6 +22,7 @@ export default function RoutinesScreen() {
               <Feedback kind="empty" title="Henüz rutinin yok" message="İlk rutinine egzersiz ve set hedefleri ekle." />
             )}
           </Section>
+          <Suggestions routines={state.data.routines} records={state.data.records ?? []} />
         </>
       )}
     </Screen>

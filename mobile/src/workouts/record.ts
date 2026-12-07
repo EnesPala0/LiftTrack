@@ -1,7 +1,8 @@
-type CompletedExercise = { exerciseId: string; name: string; sets: { kg: number; reps: number }[] };
+type CompletedExercise = { exerciseId: string; name: string; sets: { kg: number; reps: number; slot?: number; target?: { kg: number; reps: number } }[] };
 
 export type WorkoutRecord = {
   id: string;
+  routineId?: string;
   title: string;
   date: string;
   note?: string;

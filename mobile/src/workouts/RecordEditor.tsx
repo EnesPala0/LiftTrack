@@ -33,7 +33,7 @@ export function RecordEditor({ record, close }: { record: WorkoutRecord; close: 
           setError(exercise.name + ', set ' + (j + 1) + ' için geçerli kg ve tekrar gir.');
           return;
         }
-        sets.push(set);
+        sets.push({ ...exercise.sets[j], ...set });
       }
       exercises.push({ ...exercise, sets });
     }

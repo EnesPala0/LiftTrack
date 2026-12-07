@@ -77,13 +77,13 @@ function Session({ routine, history }: { routine?: Routine; history: WorkoutReco
   }
   function review() {
     const completed = movements.map(m => ({
-      exerciseId: m.id, name: m.name, sets: m.sets.filter(s => s.done).map(s => parseTarget(s.kg, s.reps)!),
+      exerciseId: m.id, name: m.name, sets: m.sets.flatMap((s, slot) => s.done ? [{ ...parseTarget(s.kg, s.reps)!, ...(s.target && { slot, target: s.target }) }] : []),
     })).filter(m => m.sets.length);
     if (!completed.length) { setError('Özet için en az bir seti tamamla.'); return; }
     Keyboard.dismiss();
     const date = new Date(start);
     const day = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
-    setSummary({ id, title: routine?.title ?? 'Serbest antrenman', date: day,
+    setSummary({ id, routineId: routine?.id, title: routine?.title ?? 'Serbest antrenman', date: day,
       durationMinutes: Math.round((Date.now() - start) / 60000), exercises: completed });
   }
 
