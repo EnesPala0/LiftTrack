@@ -14,7 +14,7 @@ const PlanningContext = createContext<{
   retry: () => void;
   editRecord: (record: WorkoutRecord) => Promise<void>;
   deleteRecord: (id: string) => Promise<void>;
-  saveRecord: (record: WorkoutRecord) => Promise<void>;
+  saveRecord: (record: WorkoutRecord, routine?: Routine) => Promise<void>;
   saveRoutine: (routine: Routine) => Promise<void>;
   addExercise: (exercise: Exercise) => Promise<void>;
 } | null>(null);
@@ -58,8 +58,11 @@ export function PlanningProvider({ children }: PropsWithChildren) {
     return pending;
   }
 
-  function saveRecord(record: WorkoutRecord) {
-    return update(data => ({ ...data, records: [record, ...(data.records ?? []).filter(item => item.id !== record.id)] }));
+  function saveRecord(record: WorkoutRecord, routine?: Routine) {
+    return update(data => ({ ...data,
+      routines: !routine ? data.routines : data.routines.some(r => r.id === routine.id)
+        ? data.routines.map(r => r.id === routine.id ? routine : r) : [...data.routines, routine],
+      records: [record, ...(data.records ?? []).filter(item => item.id !== record.id)] }));
   }
 
   function editRecord(record: WorkoutRecord) {

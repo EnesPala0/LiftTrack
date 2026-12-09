@@ -2,6 +2,8 @@
 
 ## 7 Aralık 2026
 
+- Antrenman özetinde tamamlanan setlerden adlandırılmış yeni rutin oluşturma ve mevcut rutinin tamamlanan set hedeflerini güncelleme seçenekleri eklendi. Geçmiş kaydı ve seçilen rutin işlemi birlikte saklanıyor. İki seçenek iOS ve Android bileşen testlerinde doğrulandı. Fiziksel cihaz kontrolü bekliyor.
+
 - Rutinler ekranında son iki rutin kaydında aynı set hedefi aşıldığında +1 tekrar veya pozitif ağırlıkta +2,5 kg öneriliyor. iOS/Android bileşen testlerinde iki seçeneğin görünmesi ve ağırlık seçiminin yalnızca planı güncellemesi doğrulandı. Cihaz testi bekliyor.
 
 - Egzersiz detayında kayıtlı set geçmişi, en yüksek kg (eşitlikte tekrar) ve son iki antrenman karşılaştırması gösteriliyor. iOS/Android bileşen testleri düzenlenmiş kayıt, iki antrenman farkı, detaya geçiş ve silme sonrası boş durumu doğruladı. Fiziksel cihaz testi bekliyor.

@@ -21,7 +21,7 @@ Terminaldeki QR kodunu iPhone’da Kamera uygulamasıyla, Android’de Expo Go i
 3. Uygulamayı kapatıp yeniden aç. **Rutinler** sekmesinde kaydı bul ve **Başlat** ile hedefleri kontrol et.
 4. Rutini düzenleyip telefonun bugünkü gününü ata. **Ana Sayfa → Bugünün planı** bölümünde rutini aç.
 
-Rutinler ve özel egzersizler cihazda saklanır. Antrenman ekranı kayıtlı hedefleri gösterir. Gerçekleşen set kaydı sonraki aşamadadır. Geçmiş ekranı örnek kayıtları gösterir.
+Rutinler, özel egzersizler ve tamamlanan antrenmanlar cihazda saklanır. Antrenmanı kaydettikten sonra Ana Sayfa ve Geçmiş sekmelerinde açabilirsin.
 
 ### Ana ekran durumlarını deneme
 
@@ -40,8 +40,8 @@ Copy-Item .env.example .env
 - `mobile/app/` Expo Router ekranları ve gezinme düzenleri
 - `mobile/src/ui/` ortak tema ve yerel bileşenler
 - `mobile/src/planning/` egzersiz kütüphanesi, rutin modeli ve cihazdaki kayıtlar
-- `mobile/src/workouts/` örnek antrenman kayıtları ve ilgili bileşenler
+- `mobile/src/workouts/` antrenman geçmişi, kayıt düzenleme ve egzersiz performansı
 - `docs/design/` özgün Stitch referansları
 
-[Ürün kapsamı](docs/PRODUCT.md) · [Mimari](docs/ARCHITECTURE.md) · [Ekran dizini](docs/DESIGN.md) · [Yol haritası](docs/ROADMAP.md) · [Durum](docs/STATUS.md)
+[Ürün kapsamı](docs/PRODUCT.md) · [Mimari](docs/ARCHITECTURE.md) · [Ekran dizini](docs/DESIGN.md) · [Yol haritası](docs/ROADMAP.md) · [Durum günlüğü](docs/STATUS.md) · [Proje devri ve Codex Cloud kurulumu](PROJECT_STATUS.md)
 

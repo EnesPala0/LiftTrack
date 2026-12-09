@@ -87,14 +87,42 @@ function Session({ routine, history }: { routine?: Routine; history: WorkoutReco
       durationMinutes: Math.round((Date.now() - start) / 60000), exercises: completed });
   }
 
+  const [plan, setPlan] = useState<'none' | 'new' | 'update'>('none');
+  const [routineName, setRoutineName] = useState('');
+  const [newRoutineId] = useState(() => localId('routine'));
+
+  function selectedRoutine(record: WorkoutRecord): Routine | undefined {
+    if (plan === 'new') return {
+      id: newRoutineId, title: routineName.trim(),
+      exercises: record.exercises.map(e => ({
+        exerciseId: e.exerciseId, targets: e.sets.map(({ kg, reps }) => ({ kg, reps })),
+      })),
+    };
+    if (plan === 'update' && routine) return {
+      ...routine, exercises: routine.exercises.map(e => {
+        const actual = record.exercises.find(m => m.exerciseId === e.exerciseId);
+        return { ...e, targets: e.targets.map((target, index) => {
+          const set = actual?.sets.find(s => s.slot === index);
+          return set ? { kg: set.kg, reps: set.reps } : target;
+        }) };
+      }),
+    };
+  }
+
   if (summary) return <DetailScreen title="Antrenman özeti" fallback="/">
     <AppText variant="heading">{summary.title}</AppText>
     <AppText>{summary.durationMinutes} dk · Tamamlanan setler</AppText>
     {summary.exercises.map(e => <ExerciseSets key={e.exerciseId} name={e.name} sets={e.sets} />)}
     <TextField label="Antrenman notu (isteğe bağlı)" value={note} onChangeText={setNote} multiline />
+    <Section title="Rutin seçimi">
+      <Button variant={plan === 'none' ? 'primary' : 'secondary'} label="Yalnızca antrenmanı kaydet" onPress={() => setPlan('none')} />
+      {routine && <Button variant={plan === 'update' ? 'primary' : 'secondary'} label="Tamamlanan rutin setlerinin hedeflerini güncelle" onPress={() => setPlan('update')} />}
+      <Button variant={plan === 'new' ? 'primary' : 'secondary'} label="Tamamlanan setlerle yeni rutin oluştur" onPress={() => setPlan('new')} />
+      {plan === 'new' && <TextField label="Yeni rutin adı" value={routineName} onChangeText={setRoutineName} />}
+    </Section>
     {saveFailed && <Feedback kind="error" title="Kaydedilemedi. Tekrar dene." />}
-    <Button label="Antrenmanı kaydet" disabled={saving} onPress={() => void save(
-      () => saveRecord({ ...summary, note: note.trim() || undefined }),
+    <Button label="Antrenmanı kaydet" disabled={saving || (plan === 'new' && !routineName.trim())} onPress={() => void save(
+      () => saveRecord({ ...summary, note: note.trim() || undefined }, selectedRoutine(summary)),
       () => router.replace({ pathname: '/kayit/[id]', params: { id } }),
     )} />
     <Button label="Setlere dön" variant="secondary" disabled={saving} onPress={() => setSummary(undefined)} />
